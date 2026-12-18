@@ -249,7 +249,7 @@
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             border-top: 1px solid rgba(26, 115, 232, 0.14);
             box-shadow: 0 -6px 26px rgba(26, 115, 232, 0.08);
-            padding-bottom: env(safe-area-inset-bottom);
+            padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
             animation: bottomNavSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         html.dark .mobile-bottom-nav {
@@ -1575,13 +1575,17 @@
             pointer-events: none;
         }
 
+        #statusTabs {
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x proximity;
+        }
         .tab-pill {
             position: relative; overflow: hidden; contain: layout paint;
             display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 800;
             padding: 0.5rem 0.95rem; border-radius: 10px; background: #ffffff; color: #475569;
             border: 1px solid rgba(26, 115, 232, 0.14); cursor: pointer;
             transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, color 0.2s, box-shadow 0.2s;
-            white-space: nowrap;
+            white-space: nowrap; flex-shrink: 0; scroll-snap-align: start;
         }
         html.dark .tab-pill { background: #0f1e3a; color: #cbd5e1; border-color: rgba(100, 181, 246, 0.14); }
         .tab-pill:hover { border-color: rgba(26, 115, 232, 0.35); color: #1a73e8; transform: translate3d(0, -1px, 0); }
@@ -1622,33 +1626,47 @@
         /* ============================================================
            MODAL, FOOTER, SCROLLBAR & MOBILE ADJUSTMENTS
            ============================================================ */
-        .modal-backdrop-blur {
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+        @media (min-width: 768px) {
+            .modal-backdrop-blur {
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+            }
         }
         #projectModal {
             opacity: 0;
-            transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+            touch-action: pan-y;
+            transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         #projectModal #projectModalContent {
             opacity: 0;
-            transform: translate3d(0, 14px, 0) scale3d(0.94, 0.94, 1);
-            transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+            contain: layout style;
+            overscroll-behavior: contain;
+            transform: translate3d(0, 16px, 0);
+            transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         #projectModal.is-open {
             opacity: 1;
         }
         #projectModal.is-open #projectModalContent {
             opacity: 1;
-            transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+            transform: translate3d(0, 0, 0);
         }
         #projectModal.is-closing {
             opacity: 0;
+            transition-duration: 140ms;
         }
         #projectModal.is-closing #projectModalContent {
             opacity: 0;
-            transform: translate3d(0, 10px, 0) scale3d(0.96, 0.96, 1);
-            transition: opacity 170ms ease, transform 170ms ease;
+            transform: translate3d(0, 12px, 0);
+            transition: opacity 140ms ease, transform 140ms ease;
+        }
+        #projectModal .progress-fill {
+            transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+        }
+        @media (max-width: 767px) {
+            #projectModal.is-open .progress-fill:not(.done)::after {
+                animation: none;
+            }
         }
 
         footer.site-footer {
@@ -1803,7 +1821,7 @@
             .step-list li { font-size: 0.8rem; line-height: 1.5; padding: 0.2rem 0 0.2rem 1.25rem; }
             .callout { font-size: 0.78rem; line-height: 1.5; padding: 0.6rem 0.75rem; border-radius: 10px; }
             .alpha-pill { min-width: 1.85rem; height: 1.85rem; font-size: 0.7rem; padding: 0 0.35rem; }
-            .tab-pill { font-size: 0.72rem; padding: 0.4rem 0.72rem; border-radius: 8px; }
+            .tab-pill { font-size: 0.75rem; padding: 0.44rem 0.82rem; border-radius: 9px; }
             .provider-btn { min-height: 36px; padding: 0.34rem 0.75rem; font-size: 0.7rem; }
             .provider-btn.mini { min-height: 32px; padding: 0.26rem 0.6rem; font-size: 0.64rem; }
             .download-item { padding: 0.65rem 0.75rem !important; }
@@ -1847,7 +1865,7 @@
 
                 <div class="flex items-center gap-4 lg:gap-6 min-w-0 flex-shrink">
                     <a href="?" data-spa-nav="home" id="siteBrandLogo" class="brand-logo brand-entering flex items-center gap-2 flex-shrink-0 select-none cursor-pointer no-underline" aria-label="Beranda Brazil Sirih FanSub">
-                        <span class="font-black text-xl md:text-3xl tracking-tight">
+                        <span class="font-black text-2xl sm:text-[26px] md:text-3xl tracking-tight leading-none">
                             <span class="logo-brazil">Brazil</span><span class="logo-sirih">Sirih</span>
                         </span>
                         <span class="brand-pill hidden sm:inline-block text-[9px] font-bold text-brand-blue dark:text-sky-300 bg-brand-blue/10 dark:bg-sky-400/10 px-2.5 py-0.5 rounded-full uppercase tracking-widest border border-brand-blue/20 dark:border-sky-400/20">FanSub</span>
@@ -1998,9 +2016,9 @@
                 </div>
 
                 <!-- Kanan: Sidebar Info -->
-                <aside class="w-full lg:w-1/4 space-y-5">
-                    <div class="glass-panel reveal-on-view p-5">
-                        <h3 class="font-black text-sm text-gray-800 dark:text-white mb-3 pb-2 border-b border-brand-blue/10 dark:border-sky-400/10 flex items-center gap-2">
+                <aside class="w-full lg:w-1/4 space-y-3.5 md:space-y-5">
+                    <div class="glass-panel reveal-on-view p-4 md:p-5">
+                        <h3 class="font-black text-sm text-gray-800 dark:text-white mb-2.5 md:mb-3 pb-2 border-b border-brand-blue/10 dark:border-sky-400/10 flex items-center gap-2">
                             <svg class="w-4 h-4 text-brand-blue dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
                             </svg>
@@ -2009,7 +2027,7 @@
                         <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                             Semua rilisan menggunakan format <strong>Softsub (MKV)</strong> dengan subtitle Bahasa Indonesia. Kami menyediakan kualitas <strong>HD (720p)</strong>, <strong>FHD (1080p)</strong>, hingga <strong>FHD+ HBR (1080p HBR)</strong>.
                         </p>
-                        <div class="grid grid-cols-2 gap-2 mt-3.5 pt-3 border-t border-brand-blue/10 dark:border-sky-400/10 text-center">
+                        <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-brand-blue/10 dark:border-sky-400/10 text-center">
                             <div class="rounded-lg bg-brand-blue/5 dark:bg-sky-400/10 p-2 transition-transform duration-200 hover:-translate-y-0.5">
                                 <div id="sideTotalAnime" data-count-up class="text-base font-black text-brand-blue dark:text-sky-300">—</div>
                                 <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">Total Judul</div>
@@ -2021,8 +2039,8 @@
                         </div>
                     </div>
 
-                    <div class="glass-panel reveal-on-view p-5 text-center bg-gradient-to-b from-brand-blue/5 to-transparent dark:from-sky-400/5 group">
-                        <svg class="w-10 h-10 mx-auto mb-2 text-[#0088cc] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <div class="glass-panel reveal-on-view p-4 md:p-5 text-center bg-gradient-to-b from-brand-blue/5 to-transparent dark:from-sky-400/5 group">
+                        <svg class="w-9 h-9 md:w-10 md:h-10 mx-auto mb-2 text-[#0088cc] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.61 7.58c-.12.54-.44.67-.89.42l-2.46-1.81-1.19 1.14c-.13.13-.24.24-.5.24l.18-2.51 4.56-4.12c.2-.18-.04-.27-.31-.1l-5.64 3.55-2.43-.76c-.53-.17-.54-.53.11-.78l9.49-3.66c.44-.16.82.11.68.75z"/>
                         </svg>
                         <h3 class="font-black text-sm text-gray-800 dark:text-white mb-1">Join Telegram</h3>
@@ -2030,7 +2048,7 @@
                         <a id="sideTelegramBtn" href="https://t.me/+-60OFX7c-EcxZmE1" target="_blank" rel="noopener noreferrer" class="btn-cta-animate inline-flex items-center justify-center w-full py-2.5 bg-[#0088cc] hover:bg-[#0077b3] text-white text-xs font-bold rounded-lg transition-colors shadow-md">Buka Channel</a>
                     </div>
 
-                    <div class="glass-panel reveal-on-view p-5">
+                    <div class="glass-panel reveal-on-view p-4 md:p-5">
                         <h3 class="font-black text-sm text-gray-800 dark:text-white mb-2 flex items-center gap-2">
                             <svg class="w-4 h-4 text-brand-blue dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                 <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>
@@ -2608,8 +2626,8 @@
             </div>
 
             <!-- Status Tabs & Controls -->
-            <div class="space-y-4 mb-6">
-                <div class="reveal-on-view flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="statusTabs" data-anim-live>
+            <div class="space-y-3 md:space-y-4 mb-4 md:mb-6">
+                <div class="reveal-on-view flex items-center gap-2 overflow-x-auto no-scrollbar px-0.5 py-1" id="statusTabs" data-anim-live>
                     <button type="button" class="tab-pill active" data-status="all"><span>Semua</span><span class="tab-count" id="count-all">0</span></button>
                     <button type="button" class="tab-pill" data-status="dikerjakan"><span>Sedang Dikerjakan</span><span class="tab-count" id="count-dikerjakan">0</span></button>
                     <button type="button" class="tab-pill" data-status="antrian"><span>Dalam Antrian</span><span class="tab-count" id="count-antrian">0</span></button>
@@ -2619,19 +2637,19 @@
                 </div>
 
                 <!-- Toolbar Filter (tanpa card-boxy) -->
-                <div class="glass-panel reveal-on-view p-3.5 md:p-4 flex flex-col gap-3">
+                <div class="glass-panel reveal-on-view p-2.5 sm:p-3.5 md:p-4 flex flex-col gap-2.5 md:gap-3">
                     <div class="flex items-center gap-2">
-                        <div id="queueSearchShell" class="search-shell flex items-center bg-slate-100/90 dark:bg-slate-800/80 border border-brand-blue/15 dark:border-sky-400/15 rounded-xl px-3.5 py-2 flex-1">
-                            <svg class="search-shell-icon w-4 h-4 text-brand-blue dark:text-sky-400 mr-2.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <div id="queueSearchShell" class="search-shell min-w-0 flex items-center bg-slate-100/90 dark:bg-slate-800/80 border border-brand-blue/15 dark:border-sky-400/15 rounded-xl px-3 py-2 flex-1">
+                            <svg class="search-shell-icon w-4 h-4 text-brand-blue dark:text-sky-400 mr-2 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                             </svg>
-                            <input type="text" id="queueLocalSearch" placeholder="Filter proyek di antrian (judul, studio, staf, catatan)..." aria-label="Filter proyek di antrian" class="bg-transparent border-none outline-none text-xs sm:text-sm w-full text-gray-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 font-semibold" autocomplete="off" />
+                            <input type="text" id="queueLocalSearch" placeholder="Cari proyek (judul, staf)..." aria-label="Filter proyek di antrian" class="bg-transparent border-none outline-none text-xs sm:text-sm w-full min-w-0 text-gray-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 font-semibold" autocomplete="off" />
                             <button id="queueClearSearchBtn" type="button" tabindex="-1" aria-hidden="true" class="search-clear-btn py-1 rounded-lg text-[11px] font-extrabold text-brand-blue dark:text-sky-300 bg-brand-blue/10 dark:bg-sky-400/10 hover:bg-brand-blue/20 active:scale-95">Reset</button>
                         </div>
 
-                        <button id="mobileFilterToggleBtn" type="button" aria-expanded="false" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#0f1e3a] border border-brand-blue/20 dark:border-sky-400/20 text-xs font-extrabold text-brand-blue dark:text-sky-300 flex-shrink-0 transition-transform active:scale-95">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-                            <span>Filter &amp; Urutkan</span>
+                        <button id="mobileFilterToggleBtn" type="button" aria-expanded="false" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-[#0f1e3a] border border-brand-blue/20 dark:border-sky-400/20 text-xs font-extrabold text-brand-blue dark:text-sky-300 flex-shrink-0 transition-transform active:scale-95 min-h-[38px]">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                            <span>Filter</span>
                             <span id="mobileFilterBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-black bg-brand-blue text-white">0</span>
                         </button>
                     </div>
@@ -2708,8 +2726,8 @@
     <!-- ============================================================ -->
     <!--  PROJECT DETAIL MODAL (Antrian Proyek)                       -->
     <!-- ============================================================ -->
-    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 modal-backdrop-blur" role="dialog" aria-modal="true">
-        <div class="card-boxy no-lift w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 md:p-7" id="projectModalContent"></div>
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/65 modal-backdrop-blur" role="dialog" aria-modal="true">
+        <div class="bg-white dark:bg-[#0f1e3a] border border-brand-blue/15 dark:border-sky-400/20 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88vh] overflow-y-auto p-4 sm:p-6 md:p-7" id="projectModalContent"></div>
     </div>
 
     <!-- ============================================================ -->
@@ -2747,10 +2765,9 @@
     <!--  FOOTER                                                      -->
     <!-- ============================================================ -->
     <footer class="site-footer reveal-on-view mt-auto transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 pt-8 pb-24 md:pb-8 text-center">
-            <p class="text-sm text-brand-blue/75 dark:text-sky-300/75 font-medium inline-flex items-center justify-center gap-1.5 flex-wrap">
-                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                <span>Non-komersial · Tidak terafiliasi dengan pemegang lisensi resmi.</span>
+        <div class="max-w-7xl mx-auto px-4 pt-6 md:pt-8 pb-24 md:pb-8 text-center">
+            <p class="text-xs sm:text-sm text-brand-blue/75 dark:text-sky-300/75 font-medium leading-relaxed">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 inline-block align-[-2px] mr-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Non-komersial · Tidak terafiliasi dengan pemegang lisensi resmi.</span>
             </p>
         </div>
     </footer>
@@ -6419,7 +6436,7 @@ const EMBEDDED_QUEUE_DATA = {
                     return;
                 }
                 empty.classList.add('hidden');
-                grid.className = isCompact ? 'space-y-3' : 'grid grid-cols-1 md:grid-cols-2 gap-5';
+                grid.className = isCompact ? 'space-y-3' : 'grid grid-cols-1 md:grid-cols-2 gap-3.5 md:gap-5';
 
                 const frag = document.createDocumentFragment();
                 filtered.forEach((p) => {
@@ -6499,18 +6516,20 @@ const EMBEDDED_QUEUE_DATA = {
                                 <div class="flex gap-2.5 sm:gap-4">
                                     <div class="thumb-boxy w-24 sm:w-36 aspect-video sm:aspect-[16/10] flex-shrink-0 self-start">
                                         <img src="${escapeHtml(imgPath)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" class="w-full h-full object-cover" />
-                                        <div class="absolute top-1 left-1 sm:top-1.5 sm:left-1.5 flex gap-1 flex-wrap z-10">
+                                        <div class="hidden sm:flex absolute top-1.5 left-1.5 gap-1 flex-wrap z-10">
                                             <span class="type-badge ${typeCls}">${escapeHtml(p.type || 'TV')}</span>
                                             ${p.source ? `<span class="source-badge ${srcCls}">${escapeHtml(p.source)}</span>` : ''}
                                         </div>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="flex items-center justify-between gap-1 flex-wrap mb-1">
+                                        <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
                                             <span class="status-badge ${escapeHtml(p.status || 'antrian')}">
                                                 ${isWip ? '<span class="live-dot w-1.5 h-1.5 rounded-full bg-current"></span>' : ''}
-                                                <span>${escapeHtml(stMeta.label)}</span>
+                                                <span>${escapeHtml(stMeta.short)}</span>
                                             </span>
                                             <span class="priority-badge ${escapeHtml(p.priority || 'normal')}">${prioIcon}<span>${escapeHtml(prMeta.label)}</span></span>
+                                            <span class="sm:hidden type-badge ${typeCls}">${escapeHtml(p.type || 'TV')}</span>
+                                            ${p.source ? `<span class="sm:hidden source-badge ${srcCls}">${escapeHtml(p.source)}</span>` : ''}
                                         </div>
                                         <h3 class="font-black text-sm sm:text-base md:text-lg leading-snug text-gray-800 dark:text-slate-100 line-clamp-2 hover:text-brand-blue dark:hover:text-sky-300 transition-colors">
                                             ${escapeHtml(p.title)}
@@ -6595,10 +6614,10 @@ const EMBEDDED_QUEUE_DATA = {
 
                 this._lastFocusedTrigger = triggerEl || document.activeElement;
 
-                const pipeDetailHTML = PIPELINE_STAGES.map((stage, idx) => {
+                const pipeDetailHTML = PIPELINE_STAGES.map((stage) => {
                     const st = pipe[stage] || 'todo';
                     return `
-                        <div class="pipe-step stagger-item ${escapeHtml(st)} p-2.5" style="--item-delay:${idx * 22}ms">
+                        <div class="pipe-step ${escapeHtml(st)} p-2.5">
                             <div class="flex items-center gap-1.5 font-black text-xs"><span class="pipe-dot" style="margin-bottom:0"></span><span>${stage}</span></div>
                             <div class="text-[10px] font-semibold opacity-80 mt-0.5">${escapeHtml(PIPELINE_STATE_LABELS[st] || st)}</div>
                         </div>`;
@@ -6649,7 +6668,7 @@ const EMBEDDED_QUEUE_DATA = {
                             </div>
                         </div>
 
-                        <div class="p-4 rounded-xl bg-brand-blue/[0.04] dark:bg-sky-400/[0.05] border border-brand-blue/15 dark:border-sky-400/15 inline-revealed">
+                        <div class="p-3.5 sm:p-4 rounded-xl bg-brand-blue/[0.04] dark:bg-sky-400/[0.05] border border-brand-blue/15 dark:border-sky-400/15">
                             <div class="flex justify-between text-xs font-extrabold mb-1.5">
                                 <span>Progress Keseluruhan Proyek</span>
                                 <span class="text-brand-blue dark:text-sky-300">${prog}%</span>
@@ -6681,21 +6700,34 @@ const EMBEDDED_QUEUE_DATA = {
                         </button>
                     </div>`;
 
+                modal.style.willChange = 'opacity';
+                content.style.willChange = 'transform, opacity';
                 modal.classList.remove('hidden', 'is-closing');
                 modal.classList.add('flex');
                 UILocks.modalOpen = true;
                 UILocks.syncScrollLock();
 
                 requestAnimationFrame(() => {
-                    modal.classList.add('is-open');
+                    requestAnimationFrame(() => {
+                        if (!UILocks.modalOpen) return;
+                        modal.classList.add('is-open');
+                    });
                 });
+                setTimeout(() => {
+                    modal.style.willChange = 'auto';
+                    content.style.willChange = 'auto';
+                }, 260);
 
                 this._modalPushedHistory = false;
                 if (syncUrl && p.id) {
                     this._modalPushedHistory = Router.pushQuery({ project: p.id });
                 }
 
-                $('closeModalBtn')?.focus();
+                try {
+                    $('closeModalBtn')?.focus({ preventScroll: true });
+                } catch (_) {
+                    $('closeModalBtn')?.focus();
+                }
                 $('closeModalBtn')?.addEventListener('click', () => this.closeModal());
                 $('closeModalFooterBtn')?.addEventListener('click', () => this.closeModal());
             },
