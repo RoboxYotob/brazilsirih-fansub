@@ -9,9 +9,26 @@
       "Sci-Fi"
     ],
     "src": "Manga",
-    "r": "Doraemon (2005)",
+    "r": "Doraemon 2005",
     "e": "Doraemon: Gadget Cat from the Future",
     "l": "d",
     "st": "Shin-Ei Animation"
+  },
+  {
+    "slug": "da_wang_rao_ming_2nd_season",
+    "d": "2023-12-29",
+    "t": "ONA",
+    "s": "Fall 2023",
+    "g": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "src": "Web Novel",
+    "r": "Da Wang Rao Ming 2nd Season",
+    "e": "Spare Me, Great Lord! Season 2",
+    "l": "d",
+    "st": "Big Firebird Cultural Media"
   }
 ]

@@ -2,7 +2,7 @@
   "slug": "doraemon_2005",
   "mode": "dynamic",
   "type": "TV",
-  "title": "Doraemon (2005)",
+  "title": "Doraemon 2005",
   "english": "Doraemon: Gadget Cat from the Future",
   "indonesia": "Doraemon: Kucing Gadget dari Masa Depan",
   "uploaded_here": "26-10-2026-22-26",
@@ -61,16 +61,16 @@
     "anime_batch": [],
     "anime_episode": [
       {
-        "episode": 174,
-        "title": "Gadis yang Mencintai Nobita",
+        "1080p": {
+          "size": "340MB",
+          "url": "https://ouo.io/zY28NsX"
+        },
         "720p": {
           "size": "225MB",
           "url": "https://ouo.io/2PIqtW"
         },
-        "1080p": {
-          "size": "340MB",
-          "url": "https://ouo.io/zY28NsX"
-        }
+        "episode": 174,
+        "title": "Gadis yang Mencintai Nobita"
       }
     ],
     "music": []

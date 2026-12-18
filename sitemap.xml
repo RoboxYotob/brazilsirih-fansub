@@ -1,32 +1,39 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
-    <loc>https://brazilsirih-fansub.pages.dev/indeks.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <loc>https://brazilsirih-fansub.pages.dev/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
-
   <url>
-    <loc>https://brazilsirih-fansub.pages.dev/list.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <loc>https://brazilsirih-fansub.pages.dev/?page=list</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-
   <url>
-    <loc>https://brazilsirih-fansub.pages.dev/queue.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <loc>https://brazilsirih-fansub.pages.dev/?page=queue</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
-
   <url>
-    <loc>https://brazilsirih-fansub.pages.dev/faq.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <loc>https://brazilsirih-fansub.pages.dev/?page=faq</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
+  <url>
+    <loc>https://brazilsirih-fansub.pages.dev/?id=doraemon_2005</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://brazilsirih-fansub.pages.dev/?id=da_wang_rao_ming_2nd_season</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
